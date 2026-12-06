@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title" id="page-title">Dashboard</h1>
+    <p class="text-muted mb-0">Overview of laboratory equipment and borrowing activity.</p>
+</div>
+
+<!-- Summary cards -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-xl-3">
+        <div class="card stat-card stat-total h-100">
+            <div class="card-body">
+                <div class="stat-label">Total Equipment</div>
+                <div class="stat-value" id="stat-total">{{ total_equipment }}</div>
+                <i class="bi bi-box-seam stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card stat-card stat-available h-100">
+            <div class="card-body">
+                <div class="stat-label">Available</div>
+                <div class="stat-value" id="stat-available">{{ available_equipment }}</div>
+                <i class="bi bi-check-circle stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card stat-card stat-borrowed h-100">
+            <div class="card-body">
+                <div class="stat-label">Borrowed</div>
+                <div class="stat-value" id="stat-borrowed">{{ borrowed_equipment }}</div>
+                <i class="bi bi-arrow-left-right stat-icon"></i>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-xl-3">
+        <div class="card stat-card stat-overdue h-100">
+            <div class="card-body">
+                <div class="stat-label">Overdue</div>
+                <div class="stat-value" id="stat-overdue">{{ overdue_equipment }}</div>
+                <i class="bi bi-exclamation-triangle stat-icon"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent borrowing records -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h2 class="h6 mb-0">Recent Borrowing Records</h2>
+        <a href="{% url 'borrow_list' %}" class="btn btn-sm btn-outline-primary" id="view-all-records">View All</a>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0" id="recent-records-table">
+                <thead>
+                    <tr>
+                        <th>Borrower Name</th>
+                        <th>Equipment</th>
+                        <th>Date Borrowed</th>
+                        <th>Due Date</th>
+                        <th>Return Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for record in recent_records %}
+                        <tr>
+                            <td>{{ record.borrower_name }}</td>
+                            <td>{{ record.equipment.name }}</td>
+                            <td>{{ record.date_borrowed|date:"M d, Y" }}</td>
+                            <td>{{ record.due_date|date:"M d, Y" }}</td>
+                            <td><span class="badge {{ record.return_status_badge_class }}">{{ record.return_status }}</span></td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">No borrowing records yet.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

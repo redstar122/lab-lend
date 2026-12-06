@@ -1,0 +1,8 @@
+[
+  {"model": "equipment.equipment", "pk": 1, "fields": {"name": "Epson Projector", "category": "Electronics", "serial_number": "PRJ-001", "status": "available"}},
+  {"model": "equipment.equipment", "pk": 2, "fields": {"name": "HDMI Cable (3m)", "category": "Cables", "serial_number": "HDMI-001", "status": "available"}},
+  {"model": "equipment.equipment", "pk": 3, "fields": {"name": "Extension Cord (5m)", "category": "Power", "serial_number": "EXT-001", "status": "available"}},
+  {"model": "equipment.equipment", "pk": 4, "fields": {"name": "USB Keyboard", "category": "Computer Peripherals", "serial_number": "KBD-001", "status": "available"}},
+  {"model": "equipment.equipment", "pk": 5, "fields": {"name": "USB Mouse", "category": "Computer Peripherals", "serial_number": "MSE-001", "status": "under_repair"}},
+  {"model": "equipment.equipment", "pk": 6, "fields": {"name": "Arduino Uno Starter Kit", "category": "Microcontrollers", "serial_number": "ARD-001", "status": "available"}}
+]

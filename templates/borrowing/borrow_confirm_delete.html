@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Borrowing Record{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title" id="page-title">Delete Borrowing Record</h1>
+</div>
+
+<div class="row">
+    <div class="col-12 col-lg-8 col-xl-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <p class="mb-2">Are you sure you want to delete this borrowing record?</p>
+                <ul class="list-unstyled mb-3">
+                    <li><strong>Borrower:</strong> {{ record.borrower_name }} ({{ record.student_id }})</li>
+                    <li><strong>Equipment:</strong> {{ record.equipment }}</li>
+                    <li><strong>Date Borrowed:</strong> {{ record.date_borrowed|date:"M d, Y" }}</li>
+                    <li><strong>Due Date:</strong> {{ record.due_date|date:"M d, Y" }}</li>
+                    <li><strong>Return Status:</strong> {{ record.return_status }}</li>
+                </ul>
+                {% if not record.returned %}
+                    <div class="alert alert-warning py-2">
+                        This item has not been returned. Deleting the record will mark the equipment as Available again.
+                    </div>
+                {% endif %}
+                <form method="post" id="delete-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" id="confirm-delete-button">
+                        <i class="bi bi-trash"></i> Yes, Delete
+                    </button>
+                    <a href="{% url 'borrow_list' %}" class="btn btn-outline-secondary" id="cancel-button">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

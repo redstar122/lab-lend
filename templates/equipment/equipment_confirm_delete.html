@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Equipment{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1 class="page-title" id="page-title">Delete Equipment</h1>
+</div>
+
+<div class="row">
+    <div class="col-12 col-lg-8 col-xl-6">
+        <div class="card border-danger">
+            <div class="card-body">
+                <p class="mb-2">Are you sure you want to delete this equipment?</p>
+                <ul class="list-unstyled mb-3">
+                    <li><strong>Name:</strong> {{ equipment.name }}</li>
+                    <li><strong>Category:</strong> {{ equipment.category }}</li>
+                    <li><strong>Serial/Tag Number:</strong> {{ equipment.serial_number }}</li>
+                </ul>
+                {% if record_count %}
+                    <div class="alert alert-warning py-2">
+                        This will also delete its {{ record_count }} past borrowing record{{ record_count|pluralize }}.
+                    </div>
+                {% endif %}
+                <form method="post" id="delete-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger" id="confirm-delete-button">
+                        <i class="bi bi-trash"></i> Yes, Delete
+                    </button>
+                    <a href="{% url 'equipment_list' %}" class="btn btn-outline-secondary" id="cancel-button">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
