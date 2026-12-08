@@ -220,6 +220,20 @@ Optional extra: a regular (non-staff) account cannot log in through the login pa
 
 Save all five requests in a Postman collection named **LabLend API**. You can export it (without the cookie value) as evidence.
 
+### Filling in the documentation's Postman table (section 5.2)
+
+The professor's template has five rows. Here is what each one maps to:
+
+| Template row | LabLend test |
+|---|---|
+| 1. GET | Test 1: GET all equipment |
+| 2. POST (if supported) | **Not supported.** The LabLend API is read-only (GET only). New records are created through the web forms, which are tested with Selenium IDE. Write "Not supported: the API is read-only" instead of a result. |
+| 3. JSON response check | Test 2: Check the JSON fields |
+| 4. Status code check | Tests 3 and 4: status 200, and 400 for an invalid status filter |
+| 5. Authentication / unauthorized access | Test 5: 401 when logged out |
+
+Optional extra for row 2: send a `POST` to `http://127.0.0.1:8000/api/equipment/` from Postman. Django's CSRF protection blocks it with **403 Forbidden** before it reaches the API, which shows that outside sites can't send data to LabLend. Only record this if you actually run it.
+
 ---
 
 ## Part 3: Automated Django tests (optional extra)
