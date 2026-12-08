@@ -252,3 +252,7 @@ LabLend/
 - `SECRET_KEY`, `DEBUG`, and `ALLOWED_HOSTS` can be set with the environment variables `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, and `DJANGO_ALLOWED_HOSTS`. The default key in `settings.py` is for local development only. Set a real secret key through the environment when deploying.
 - `db.sqlite3` and `.env` are listed in `.gitignore`, so the database and secrets are not committed.
 - The time zone is set to `Asia/Manila` in `settings.py`. It decides what "today" means for overdue checks. Change it if your school is in another time zone.
+
+## Deployment
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for step-by-step instructions for hosting LabLend for free on PythonAnywhere (keeps SQLite, data stays saved).

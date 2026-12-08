@@ -28,6 +28,10 @@ DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
 
+# On the live HTTPS site (DEBUG off), only send the login and CSRF cookies over HTTPS.
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+
 
 # Application definition
 
@@ -114,6 +118,8 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
+# "python manage.py collectstatic" copies all CSS/JS here for the web server (deployment only).
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
 # Use Bootstrap's "danger" color for Django error messages.
