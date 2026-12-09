@@ -86,11 +86,20 @@ def equipment_edit(request, pk):
 def equipment_delete(request, pk):
     equipment = get_object_or_404(Equipment, pk=pk)
 
-    # Do not delete an item that a student still has.
+    # Borrowing records are permanent, so equipment that has any borrowing
+    # history is kept too (otherwise its records would lose their equipment).
     if equipment.has_active_borrow():
         messages.error(
             request,
-            f'"{equipment.name}" is currently borrowed. Mark it as returned before deleting it.',
+            f'"{equipment.name}" is currently borrowed. Mark it as returned first. '
+            'Equipment with borrowing records cannot be deleted.',
+        )
+        return redirect('equipment_list')
+    if equipment.borrow_records.exists():
+        messages.error(
+            request,
+            f'"{equipment.name}" has borrowing records and cannot be deleted. '
+            'Its borrowing history is kept for tracking.',
         )
         return redirect('equipment_list')
 
@@ -100,11 +109,7 @@ def equipment_delete(request, pk):
         messages.success(request, f'Equipment "{name}" was deleted.')
         return redirect('equipment_list')
 
-    context = {
-        'equipment': equipment,
-        'record_count': equipment.borrow_records.count(),
-    }
-    return render(request, 'equipment/equipment_confirm_delete.html', context)
+    return render(request, 'equipment/equipment_confirm_delete.html', {'equipment': equipment})
 
 
 # ---------------------------------------------------------------------------
@@ -163,22 +168,6 @@ def borrow_edit(request, pk):
 
     context = {'form': form, 'page_title': 'Edit Borrowing Record', 'record': record}
     return render(request, 'borrowing/borrow_form.html', context)
-
-
-@custodian_required
-def borrow_delete(request, pk):
-    record = get_object_or_404(BorrowRecord, pk=pk)
-
-    if request.method == 'POST':
-        # If the item was still out, deleting its record makes it available again.
-        if not record.returned:
-            record.equipment.status = Equipment.AVAILABLE
-            record.equipment.save()
-        record.delete()
-        messages.success(request, 'Borrowing record was deleted.')
-        return redirect('borrow_list')
-
-    return render(request, 'borrowing/borrow_confirm_delete.html', {'record': record})
 
 
 @custodian_required

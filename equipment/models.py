@@ -50,9 +50,11 @@ class BorrowRecord(models.Model):
     """One borrowing transaction: who borrowed which equipment, and when."""
 
     # One Equipment item can have many BorrowRecord entries over time.
+    # PROTECT: equipment that has borrowing records cannot be deleted,
+    # so the borrowing history is never lost.
     equipment = models.ForeignKey(
         Equipment,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
         related_name='borrow_records',
     )
     borrower_name = models.CharField("Borrower's Full Name", max_length=100)

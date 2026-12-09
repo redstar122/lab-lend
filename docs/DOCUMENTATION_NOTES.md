@@ -31,7 +31,7 @@ Each part of the app and where its code lives:
 |---|---|
 | Models and relationship (Equipment 1 → many BorrowRecord) | `equipment/models.py` |
 | Validation rules (dates, availability, under repair) | `equipment/forms.py` |
-| Borrow/return status updates | `borrow_add`, `borrow_edit`, `borrow_return`, `borrow_delete` in `equipment/views.py` |
+| Borrow/return status updates | `borrow_add`, `borrow_edit`, `borrow_return` in `equipment/views.py` |
 | Authentication and access control | `LoginView` + `CustodianLoginForm` in `equipment/urls.py` and `equipment/forms.py`, `@custodian_required` in `equipment/decorators.py`, `logout_view` in `equipment/views.py`, `templates/403.html`, `LOGIN_URL` in `settings.py` |
 | Dashboard statistics | `dashboard` in `equipment/views.py`, `templates/dashboard.html` |
 | JSON API | `api_equipment` in `equipment/views.py` |
@@ -55,7 +55,8 @@ Each part of the app and where its code lives:
 - **The API answers 401/403 instead of redirecting:** a login redirect sends back an HTML page, which is not useful for Postman or `fetch()`. The API returns a JSON 401 error when logged out and 403 for non-custodian accounts.
 - **Regular accounts had the same access as the admin:** at first every logged-in account could use every page, because `@login_required` only checks that someone is logged in. Access is now limited to custodian (staff) accounts with a `@custodian_required` decorator, and the login form refuses non-staff accounts.
 - **Logout uses POST:** Django 5 and newer require POST for logout, for CSRF safety, so logout is a small form with a button.
-- **Deleting borrowed equipment is blocked** so a student's active record is not lost.
+- **Borrowing records are permanent:** they cannot be deleted (no Delete button or page, and no delete in the admin), so there is always a full history of which items were borrowed, by whom, and when. Mistakes can still be corrected with Edit.
+- **Equipment with borrowing records cannot be deleted** (`on_delete=models.PROTECT`), so deleting an item never erases its borrowing history. Equipment that was never borrowed can still be deleted.
 - **Delete confirmation** is a separate confirmation page with a "Yes, Delete" button. It works without JavaScript and is easy to test with Selenium IDE.
 
 ## 7. GitHub Repository

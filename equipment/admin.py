@@ -18,3 +18,7 @@ class BorrowRecordAdmin(admin.ModelAdmin):
     list_display = ('borrower_name', 'student_id', 'equipment', 'date_borrowed', 'due_date', 'returned')
     list_filter = ('returned',)
     search_fields = ('borrower_name', 'student_id')
+
+    def has_delete_permission(self, request, obj=None):
+        # Borrowing records are permanent: they cannot be deleted, even in the admin.
+        return False

@@ -204,13 +204,23 @@ class BorrowingRuleTests(LabLendTestCase):
         self.assertEqual(self.projector.status, Equipment.AVAILABLE)
         self.assertEqual(keyboard.status, Equipment.BORROWED)
 
-    def test_deleting_active_record_makes_equipment_available(self):
+    def test_borrowing_records_cannot_be_deleted(self):
         self.client.post(reverse('borrow_add'), self.borrow_data(self.projector))
         record = BorrowRecord.objects.get()
-        self.client.post(reverse('borrow_delete', args=[record.pk]))
-        self.projector.refresh_from_db()
-        self.assertEqual(self.projector.status, Equipment.AVAILABLE)
-        self.assertEqual(BorrowRecord.objects.count(), 0)
+        # There is no delete page or button for borrowing records.
+        response = self.client.post(f'/borrowing/{record.pk}/delete/')
+        self.assertEqual(response.status_code, 404)
+        self.assertNotContains(self.client.get(reverse('borrow_list')), f'delete-borrow-{record.pk}')
+        self.assertTrue(BorrowRecord.objects.filter(pk=record.pk).exists())
+
+    def test_equipment_with_borrowing_history_cannot_be_deleted(self):
+        self.client.post(reverse('borrow_add'), self.borrow_data(self.projector))
+        record = BorrowRecord.objects.get()
+        self.client.post(reverse('borrow_return', args=[record.pk]))
+        response = self.client.post(reverse('equipment_delete', args=[self.projector.pk]), follow=True)
+        self.assertContains(response, 'has borrowing records and cannot be deleted')
+        self.assertTrue(Equipment.objects.filter(pk=self.projector.pk).exists())
+        self.assertTrue(BorrowRecord.objects.filter(pk=record.pk).exists())
 
     def test_overdue_detection_and_dashboard_count(self):
         record = BorrowRecord.objects.create(

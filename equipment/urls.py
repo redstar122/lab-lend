@@ -30,7 +30,6 @@ urlpatterns = [
     path('borrowing/', views.borrow_list, name='borrow_list'),
     path('borrowing/add/', views.borrow_add, name='borrow_add'),
     path('borrowing/<int:pk>/edit/', views.borrow_edit, name='borrow_edit'),
-    path('borrowing/<int:pk>/delete/', views.borrow_delete, name='borrow_delete'),
     path('borrowing/<int:pk>/return/', views.borrow_return, name='borrow_return'),
 
     # JSON API

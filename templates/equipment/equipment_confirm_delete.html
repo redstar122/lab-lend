@@ -17,11 +17,6 @@
                     <li><strong>Category:</strong> {{ equipment.category }}</li>
                     <li><strong>Serial/Tag Number:</strong> {{ equipment.serial_number }}</li>
                 </ul>
-                {% if record_count %}
-                    <div class="alert alert-warning py-2">
-                        This will also delete its {{ record_count }} past borrowing record{{ record_count|pluralize }}.
-                    </div>
-                {% endif %}
                 <form method="post" id="delete-form">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-danger" id="confirm-delete-button">
