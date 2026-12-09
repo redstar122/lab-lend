@@ -11,7 +11,7 @@
     <div class="col-12 col-lg-8 col-xl-6">
         <div class="card border-danger">
             <div class="card-body">
-                <p class="mb-2">Are you sure you want to delete this equipment?</p>
+                <p class="mb-2 fw-semibold text-danger"><i class="bi bi-exclamation-triangle-fill me-1"></i>Are you sure you want to delete this equipment?</p>
                 <ul class="list-unstyled mb-3">
                     <li><strong>Name:</strong> {{ equipment.name }}</li>
                     <li><strong>Category:</strong> {{ equipment.category }}</li>
@@ -27,7 +27,7 @@
                     <button type="submit" class="btn btn-danger" id="confirm-delete-button">
                         <i class="bi bi-trash"></i> Yes, Delete
                     </button>
-                    <a href="{% url 'equipment_list' %}" class="btn btn-outline-secondary" id="cancel-button">Cancel</a>
+                    <a href="{% url 'equipment_list' %}" class="btn btn-outline-secondary" id="cancel-button"><i class="bi bi-x-lg"></i> Cancel</a>
                 </form>
             </div>
         </div>

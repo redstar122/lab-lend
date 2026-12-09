@@ -1,0 +1,278 @@
+{
+  "info": {
+    "name": "LabLend API",
+    "description": "API tests for LabLend. Set the collection variable sessionid to the value of the sessionid cookie from a browser where the custodian is logged in. Never commit or screenshot the real sessionid value.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1 GET all equipment",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response is JSON with an equipment list\", function () {",
+              "    pm.response.to.be.json;",
+              "    pm.expect(pm.response.json().equipment).to.be.an(\"array\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sessionid={{sessionid}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/equipment/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "equipment",
+            ""
+          ]
+        },
+        "description": "Logged in as the custodian. Returns every equipment item as JSON."
+      },
+      "response": []
+    },
+    {
+      "name": "2 JSON response check (fields)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Each item has the expected fields\", function () {",
+              "    const items = pm.response.json().equipment;",
+              "    pm.expect(items.length).to.be.above(0);",
+              "    items.forEach(function (item) {",
+              "        pm.expect(item).to.have.all.keys(\"id\", \"name\", \"category\", \"serial_number\", \"status\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sessionid={{sessionid}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/equipment/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "equipment",
+            ""
+          ]
+        },
+        "description": "Every item must have id, name, category, serial_number and status."
+      },
+      "response": []
+    },
+    {
+      "name": "3 Status filter (available)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Every item is Available\", function () {",
+              "    pm.response.json().equipment.forEach(function (item) {",
+              "        pm.expect(item.status).to.eql(\"Available\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sessionid={{sessionid}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/equipment/?status=available",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "equipment",
+            ""
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "available"
+            }
+          ]
+        },
+        "description": "Only equipment whose status is Available."
+      },
+      "response": []
+    },
+    {
+      "name": "4 Invalid status gives 400",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 400\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test(\"Response explains the error\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sessionid={{sessionid}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/equipment/?status=lost",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "equipment",
+            ""
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "lost"
+            }
+          ]
+        },
+        "description": "An unknown status value is rejected with 400 Bad Request."
+      },
+      "response": []
+    },
+    {
+      "name": "5 Unauthorized (logged out) gives 401",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 401\", function () {",
+              "    pm.response.to.have.status(401);",
+              "});",
+              "pm.test(\"Response explains the error\", function () {",
+              "    pm.expect(pm.response.json()).to.have.property(\"error\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/equipment/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "equipment",
+            ""
+          ]
+        },
+        "description": "No session cookie: the API refuses with 401 and a JSON error."
+      },
+      "response": []
+    },
+    {
+      "name": "6 POST is not supported (blocked)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"POST is blocked with 403\", function () {",
+              "    pm.response.to.have.status(403);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "sessionid={{sessionid}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/equipment/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "equipment",
+            ""
+          ]
+        },
+        "description": "The API is read-only. A POST without a CSRF token is blocked by Django's CSRF protection with 403 Forbidden."
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "sessionid",
+      "value": "PASTE_SESSIONID_HERE"
+    }
+  ]
+}

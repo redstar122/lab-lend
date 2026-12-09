@@ -1,0 +1,472 @@
+{
+  "id": "af9fa645-aad3-580a-80be-d5940809d383",
+  "version": "2.0",
+  "name": "LabLend",
+  "url": "http://127.0.0.1:8000",
+  "tests": [
+    {
+      "id": "1f24bee7-03b0-5c1e-9b3c-72e1b25beb88",
+      "name": "Login",
+      "commands": [
+        {
+          "id": "f90e24ee-f7bb-58da-ab8e-d75415b68e00",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1280x800",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "776fd1d7-ec77-52b9-9111-e1e33e737258",
+          "comment": "",
+          "command": "open",
+          "target": "/login/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e3fcddc0-bd2f-51ab-b4bb-c27631f34e76",
+          "comment": "EDIT: your custodian username",
+          "command": "type",
+          "target": "id=id_username",
+          "targets": [],
+          "value": "YOUR_USERNAME"
+        },
+        {
+          "id": "747284b0-bc99-53f9-87e3-2d64a2ccc97d",
+          "comment": "EDIT: your custodian password",
+          "command": "type",
+          "target": "id=id_password",
+          "targets": [],
+          "value": "YOUR_PASSWORD"
+        },
+        {
+          "id": "372cf66b-da8a-50f9-b456-2c1bdd6c1b9a",
+          "comment": "",
+          "command": "click",
+          "target": "id=login-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "59e84eb3-35e8-549e-90cd-ca456bb9072b",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=page-title",
+          "targets": [],
+          "value": "Dashboard"
+        }
+      ]
+    },
+    {
+      "id": "b00019c2-0bbe-5a19-8846-72f097deb88d",
+      "name": "1 Login and Logout",
+      "commands": [
+        {
+          "id": "9772568c-9812-5fe1-a009-c5c61c845e5e",
+          "comment": "Logs in with the custodian account",
+          "command": "run",
+          "target": "Login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "0ec073a5-03c9-5389-b3af-49f8dc490fec",
+          "comment": "Dashboard cards are shown",
+          "command": "assertElementPresent",
+          "target": "id=stat-total",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2dcb9bc8-eadf-5a07-81e0-637d9b6777ff",
+          "comment": "",
+          "command": "click",
+          "target": "id=logout-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "2340ddba-67ac-52a4-aeb4-3e57cb15239e",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=login-form",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c3923d5b-4740-57a0-8a35-30c4a16faa00",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=.alert",
+          "targets": [],
+          "value": "You have been logged out."
+        }
+      ]
+    },
+    {
+      "id": "1e78d8bb-6df4-50aa-b2ac-2620ea3fd92d",
+      "name": "2 Add Equipment",
+      "commands": [
+        {
+          "id": "9376d0a8-a2e6-58a8-a0de-e1beec941e8a",
+          "comment": "",
+          "command": "run",
+          "target": "Login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "8e7727e4-0e1a-5b2b-b86f-4e0c0f4abcbd",
+          "comment": "",
+          "command": "click",
+          "target": "id=nav-equipment",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9c636f3c-88d3-5ca2-94cb-b4c108e31be9",
+          "comment": "",
+          "command": "click",
+          "target": "id=add-equipment-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "82d9b096-e6d5-5cda-8821-a599dbcf2be6",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=page-title",
+          "targets": [],
+          "value": "Add Equipment"
+        },
+        {
+          "id": "4ae74df5-4cbd-587e-b700-ba34811458b8",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_name",
+          "targets": [],
+          "value": "Selenium Test Projector"
+        },
+        {
+          "id": "87f704d9-1455-546d-b08b-877d966361cc",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_category",
+          "targets": [],
+          "value": "Electronics"
+        },
+        {
+          "id": "8bad83e9-8a28-53a7-8c17-d5cde3aad16c",
+          "comment": "Must be unique: delete SEL-001 (test 5) before re-running",
+          "command": "type",
+          "target": "id=id_serial_number",
+          "targets": [],
+          "value": "SEL-001"
+        },
+        {
+          "id": "8cd431ff-87aa-52e8-82bc-788aa2eea8fd",
+          "comment": "",
+          "command": "select",
+          "target": "id=id_status",
+          "targets": [],
+          "value": "label=Available"
+        },
+        {
+          "id": "be6ecef3-782b-5242-bd07-5b33b64a7ccf",
+          "comment": "",
+          "command": "click",
+          "target": "id=save-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "eab4d6d1-6a96-5e5c-a714-ad1a3f6a9716",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert",
+          "targets": [],
+          "value": "Equipment \"Selenium Test Projector\" was added successfully."
+        },
+        {
+          "id": "b1c0e875-a31e-5bb8-b147-664292f7ab92",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]/td[1]",
+          "targets": [],
+          "value": "Selenium Test Projector"
+        },
+        {
+          "id": "448fb0c0-d0bb-58f8-86a1-de7f5af8dc2f",
+          "comment": "Log out so the next test starts clean",
+          "command": "click",
+          "target": "id=logout-button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "7d60a55b-0c8b-5102-b711-a20390b24241",
+      "name": "3 View Equipment",
+      "commands": [
+        {
+          "id": "e6ce9fb9-6a29-52aa-bf72-66f73bc699ee",
+          "comment": "",
+          "command": "run",
+          "target": "Login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e9771f43-39dd-5f73-bfbf-3179bc69edc9",
+          "comment": "",
+          "command": "click",
+          "target": "id=nav-equipment",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "93adc6d3-df1a-5ee5-9697-32cd0939f054",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=page-title",
+          "targets": [],
+          "value": "Equipment"
+        },
+        {
+          "id": "5168a83e-1b87-51e9-a708-2389d46bf370",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "id=equipment-table",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "219486c9-b04d-5cd1-8b83-9183a84d7cc6",
+          "comment": "The record added in test 2 is listed",
+          "command": "assertElementPresent",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "30099295-7c9e-50a7-ac97-2132fad2326a",
+          "comment": "Live search (Fetch API)",
+          "command": "type",
+          "target": "id=equipment-search",
+          "targets": [],
+          "value": "Selenium Test Projector"
+        },
+        {
+          "id": "b4bc2bba-2eb4-5774-8dc1-c9bfa6821cf0",
+          "comment": "Fetch finished and filtered the table",
+          "command": "waitForElementPresent",
+          "target": "xpath=//small[@id='search-status'][starts-with(normalize-space(.),'Showing 1 of')]",
+          "targets": [],
+          "value": "5000"
+        },
+        {
+          "id": "345ef7a3-ed61-540a-bd2a-2f778524c5fd",
+          "comment": "",
+          "command": "assertElementPresent",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "05879b0d-6d6d-520b-907d-0d039b68f2fb",
+          "comment": "Log out so the next test starts clean",
+          "command": "click",
+          "target": "id=logout-button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "e99625be-56db-5fc3-b410-04422f683695",
+      "name": "4 Edit Equipment",
+      "commands": [
+        {
+          "id": "55f5a7be-f8a5-51ce-8339-810df3ceb261",
+          "comment": "",
+          "command": "run",
+          "target": "Login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f3a675d5-dbfd-5cf4-93b7-8b28fc0f4aa2",
+          "comment": "",
+          "command": "click",
+          "target": "id=nav-equipment",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9b0bf267-d885-5476-a08c-9cab57503896",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]//a[contains(.,'Edit')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "efb4c29e-6310-5e0e-8594-0f5388fb76f9",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=page-title",
+          "targets": [],
+          "value": "Edit Equipment"
+        },
+        {
+          "id": "6f1d0677-5ac9-5841-a542-10acbde08216",
+          "comment": "",
+          "command": "type",
+          "target": "id=id_name",
+          "targets": [],
+          "value": "Selenium Test Projector (Edited)"
+        },
+        {
+          "id": "a2ae0fe7-aaf4-5cb7-855c-e7c1ece18e83",
+          "comment": "",
+          "command": "select",
+          "target": "id=id_status",
+          "targets": [],
+          "value": "label=Under Repair"
+        },
+        {
+          "id": "4e9304c3-0379-5d98-bf02-f5b69c1a5703",
+          "comment": "",
+          "command": "click",
+          "target": "id=save-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "9c61a4fb-b16e-5212-9fa4-04c06068f5bd",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert",
+          "targets": [],
+          "value": "Equipment \"Selenium Test Projector (Edited)\" was updated successfully."
+        },
+        {
+          "id": "b5ace072-3947-5c90-adc7-e42442c7dc95",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]/td[1]",
+          "targets": [],
+          "value": "Selenium Test Projector (Edited)"
+        },
+        {
+          "id": "291ec553-6e5f-56bf-8301-a95b951679db",
+          "comment": "",
+          "command": "assertText",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]/td[4]",
+          "targets": [],
+          "value": "Under Repair"
+        },
+        {
+          "id": "ca913643-735d-581e-a692-61ab14cf4d57",
+          "comment": "Log out so the next test starts clean",
+          "command": "click",
+          "target": "id=logout-button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "76f7f17e-336f-58eb-b521-24f78d7e273d",
+      "name": "5 Delete Equipment",
+      "commands": [
+        {
+          "id": "2e741d6d-2687-53bd-a14f-10022fa1b010",
+          "comment": "",
+          "command": "run",
+          "target": "Login",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "70dc0344-ebaa-57e7-9432-d473a00ed0e3",
+          "comment": "",
+          "command": "click",
+          "target": "id=nav-equipment",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "fee28ed9-8bb4-5395-ba9f-b8e8da28e589",
+          "comment": "",
+          "command": "click",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]//a[contains(.,'Delete')]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e755e572-dc7d-550b-ab0c-59e2900142d0",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=page-title",
+          "targets": [],
+          "value": "Delete Equipment"
+        },
+        {
+          "id": "373cdb82-e5f3-5389-b8b0-a4623d1e7822",
+          "comment": "",
+          "command": "click",
+          "target": "id=confirm-delete-button",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "67117893-d569-5954-a592-a4c0e89f758f",
+          "comment": "",
+          "command": "assertText",
+          "target": "css=#messages .alert",
+          "targets": [],
+          "value": "Equipment \"Selenium Test Projector (Edited)\" was deleted."
+        },
+        {
+          "id": "9624745c-540d-5c74-9c4d-b31aa7559da0",
+          "comment": "",
+          "command": "assertElementNotPresent",
+          "target": "xpath=//tr[td[contains(.,'SEL-001')]]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "6d5142e3-bf1a-5c6f-bf7f-f1b823c26d0b",
+          "comment": "Log out so the next test starts clean",
+          "command": "click",
+          "target": "id=logout-button",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "f6792e9c-54ae-53df-a5a8-ad26fb559b5e",
+      "name": "LabLend Tests",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "b00019c2-0bbe-5a19-8846-72f097deb88d",
+        "1e78d8bb-6df4-50aa-b2ac-2620ea3fd92d",
+        "7d60a55b-0c8b-5102-b711-a20390b24241",
+        "e99625be-56db-5fc3-b410-04422f683695",
+        "76f7f17e-336f-58eb-b521-24f78d7e273d"
+      ]
+    }
+  ],
+  "urls": [
+    "http://127.0.0.1:8000/"
+  ],
+  "plugins": []
+}

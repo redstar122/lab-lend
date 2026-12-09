@@ -2,6 +2,21 @@
 
 This guide explains how to run the required **Selenium IDE** and **Postman** tests. Record your real results, with screenshots, in your project documentation. Do not mark a test as passed until you have run it.
 
+## Ready-made test files (fastest way)
+
+You don't have to type the tests by hand. The repository includes both, ready to import:
+
+| File | Open it in | What's inside |
+|---|---|---|
+| `docs/selenium/LabLend.side` | Selenium IDE → **Open an existing project** | A `Login` helper test + the suite **LabLend Tests** with Tests 1–5 below. Each test starts by running the `Login` test and ends by logging out. |
+| `docs/postman/LabLend.postman_collection.json` | Postman → **Import** | The collection **LabLend API**: 6 requests with test scripts (GET, JSON fields, status filter, 400, 401, POST blocked with 403). |
+
+**Selenium IDE:** open the `Login` test and replace `YOUR_USERNAME` / `YOUR_PASSWORD` in its 3rd and 4th commands. Log out of LabLend in that browser, choose the suite **LabLend Tests**, and click **Run all tests in suite**. Don't commit the file with your real password in it.
+
+**Postman:** after importing, open the collection's **Variables** tab and paste your `sessionid` cookie into the **Current value** of `sessionid` (see "Get your session cookie" below). `base_url` is already `http://127.0.0.1:8000`. Send each request, or click **Run** on the collection.
+
+The sections below explain the same tests step by step, if you prefer to build them yourself or need to explain each command.
+
 ## Before You Start
 
 1. Start the server: `python manage.py runserver`

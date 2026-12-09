@@ -18,8 +18,8 @@ In every command below, replace `YOUR-USERNAME` with your PythonAnywhere usernam
 Open the **Consoles** tab and click **Bash**, then run:
 
 ```bash
-git clone https://github.com/redstar122/Project-Idea-LabLend.git
-cd Project-Idea-LabLend
+git clone https://github.com/redstar122/lab-lend.git
+cd lab-lend
 python3.13 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -57,9 +57,9 @@ python -c "from django.core.management.utils import get_random_secret_key as k; 
 
 | Setting | Value |
 |---|---|
-| **Source code** | `/home/YOUR-USERNAME/Project-Idea-LabLend` |
-| **Working directory** | `/home/YOUR-USERNAME/Project-Idea-LabLend` |
-| **Virtualenv** | `/home/YOUR-USERNAME/Project-Idea-LabLend/venv` |
+| **Source code** | `/home/YOUR-USERNAME/lab-lend` |
+| **Working directory** | `/home/YOUR-USERNAME/lab-lend` |
+| **Virtualenv** | `/home/YOUR-USERNAME/lab-lend/venv` |
 
 ## 5. Edit the WSGI file (this is where the settings go)
 
@@ -69,7 +69,7 @@ On the Web tab, click the link next to **WSGI configuration file**. It looks lik
 import os
 import sys
 
-path = '/home/YOUR-USERNAME/Project-Idea-LabLend'
+path = '/home/YOUR-USERNAME/lab-lend'
 if path not in sys.path:
     sys.path.insert(0, path)
 
@@ -92,7 +92,7 @@ On the Web tab, under **Static files**, add one entry:
 
 | URL | Directory |
 |---|---|
-| `/static/` | `/home/YOUR-USERNAME/Project-Idea-LabLend/staticfiles` |
+| `/static/` | `/home/YOUR-USERNAME/lab-lend/staticfiles` |
 
 ## 7. Go live
 
@@ -107,7 +107,7 @@ On the Web tab, under **Static files**, add one entry:
 In a Bash console:
 
 ```bash
-cd ~/Project-Idea-LabLend
+cd ~/lab-lend
 source venv/bin/activate
 git pull
 python manage.py migrate

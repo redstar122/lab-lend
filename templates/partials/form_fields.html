@@ -18,7 +18,7 @@ Usage: {% include 'partials/form_fields.html' %}
             <div class="form-text">{{ field.help_text }}</div>
         {% endif %}
         {% for error in field.errors %}
-            <div class="field-error">{{ error }}</div>
+            <div class="field-error"><i class="bi bi-exclamation-circle"></i> {{ error }}</div>
         {% endfor %}
     </div>
 {% endfor %}

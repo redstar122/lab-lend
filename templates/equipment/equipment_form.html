@@ -10,7 +10,7 @@
 
 <div class="row">
     <div class="col-12 col-lg-8 col-xl-6">
-        <div class="card">
+        <div class="card shadow-sm">
             <div class="card-body">
                 <form method="post" id="equipment-form" novalidate>
                     {% csrf_token %}
@@ -19,7 +19,7 @@
                         <button type="submit" class="btn btn-primary" id="save-button">
                             <i class="bi bi-check-lg"></i> Save
                         </button>
-                        <a href="{% url 'equipment_list' %}" class="btn btn-outline-secondary" id="cancel-button">Cancel</a>
+                        <a href="{% url 'equipment_list' %}" class="btn btn-outline-secondary" id="cancel-button"><i class="bi bi-x-lg"></i> Cancel</a>
                     </div>
                 </form>
             </div>
